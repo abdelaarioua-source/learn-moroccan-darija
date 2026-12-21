@@ -1,325 +1,914 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="Learn Moroccan Darija step by step with lessons, vocabulary, conversations, pronunciation and quizzes.">
 <title>Learn Moroccan Darija</title>
 
 <style>
-
-*{box-sizing:border-box}
-
-body{margin:0;font-family:Arial,sans-serif;background:#fffaf2;color:#29251f}
-
-header{background:#087b52;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-
-.logo{font-size:23px;font-weight:bold}
-
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
-
-.lang{background:white;color:#087b52}
-
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#087b52,#12a36e);color:white}
-
-.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 15px}
-
-.hero p{font-size:18px;line-height:1.6}
-
-.hero button{background:#f4c542;color:#29251f;margin-top:15px}
-
-section{max-width:1000px;margin:45px auto;padding:0 20px}
-
-h2{text-align:center;color:#087b52;font-size:29px}
-
-.intro{text-align:center;line-height:1.7}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
-
-.card{background:white;border:1px solid #eee1d0;border-radius:15px;padding:22px;box-shadow:0 4px 14px #00000008}
-
-.card h3{color:#087b52;margin-top:0}
-
-.darija{font-size:25px;font-weight:bold;color:#bd3030}
-
-.translation{color:#665f56;line-height:1.5}
-
-.quiz{background:#f0f7f1;border-radius:15px;padding:25px;text-align:center}
-
-.quiz button{background:#087b52;color:white;margin:7px}
-
-#result{font-weight:bold;margin-top:15px}
-
-footer{text-align:center;background:#29251f;color:white;padding:25px;margin-top:50px}
-
+:root {
+  --primary: #087f5b;
+  --primary-dark: #056044;
+  --accent: #f4b942;
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --text: #172b26;
+  --muted: #64746e;
+  --border: #e2eae6;
+  --success: #d8f3dc;
+  --danger: #ffe3e3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(120deg, #056044, #0b9b70);
+  color: white;
+  padding: 22px 6%;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+.logo { font-size: 23px; font-weight: 800; }
+.logo span { color: #ffcf65; }
+select, input, button {
+  font: inherit;
+}
+select, input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: white;
+  color: var(--text);
+}
+.hero {
+  max-width: 1200px;
+  margin: 35px auto 10px;
+  padding: 20px 0 35px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.1;
+  margin: 0 0 15px;
+}
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  color: #e4fff3;
+}
+.container {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: -5px;
+}
+.stat {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: var(--primary);
+}
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.toolbar input { flex: 1; min-width: 180px; }
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.panel, .content-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.panel { position: sticky; top: 15px; }
+.panel h2, .content-card h2 { margin-top: 0; }
+.level-btn, .lesson-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #f0f6f3;
+  color: var(--text);
+  text-align: left;
+  padding: 12px;
+  margin: 7px 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.level-btn.active, .lesson-btn.active {
+  background: var(--primary);
+  color: white;
+}
+.level-btn:hover, .lesson-btn:hover { filter: brightness(.97); }
+.lesson-list { margin-top: 12px; }
+.badge {
+  display: inline-block;
+  background: #e4f5ed;
+  color: var(--primary-dark);
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.lesson-title { font-size: 29px; margin: 12px 0 5px; }
+.lesson-description { color: var(--muted); }
+.section-title {
+  margin: 28px 0 12px;
+  font-size: 20px;
+}
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.word-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+}
+.darija {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+.translation {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.small-btn, .main-btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: var(--primary);
+  color: white;
+  margin-top: 9px;
+}
+.small-btn:hover, .main-btn:hover { background: var(--primary-dark); }
+.dialogue-line {
+  padding: 13px;
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #f0f6f3;
+}
+.dialogue-line strong { color: var(--primary-dark); }
+.dialogue-translation { color: var(--muted); font-size: 14px; }
+.quiz-question {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 13px 0;
+}
+.quiz-option {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  margin: 7px 0;
+  text-align: left;
+  background: white;
+  cursor: pointer;
+}
+.quiz-option:hover { border-color: var(--primary); }
+.quiz-option.correct { background: var(--success); border-color: #52b788; }
+.quiz-option.wrong { background: var(--danger); border-color: #e57373; }
+.feedback { font-weight: bold; margin-top: 8px; }
+.progress {
+  height: 9px;
+  background: #e5eee9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width .3s;
+}
+footer {
+  margin-top: 50px;
+  padding: 30px 18px;
+  text-align: center;
+  background: #103c30;
+  color: white;
+}
+footer p { color: #d1e8dc; }
+.hidden { display: none; }
+@media(max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .stats { grid-template-columns: 1fr; }
+}
+@media(max-width: 520px) {
+  .word-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 20px; }
+  .logo { font-size: 19px; }
+}
 </style>
-
 </head>
 
 <body>
-
 <header>
-
-  <div class="logo">🇲🇦 Learn Moroccan Darija</div>
-
-  <button class="lang" onclick="changeLanguage()" id="languageButton">Français</button>
-
+  <div class="nav">
+    <div class="logo">Learn <span>Moroccan Darija</span></div>
+    <select id="languageSelect" aria-label="Translation language">
+      <option value="en">English explanations</option>
+      <option value="fr">Explications en francais</option>
+    </select>
+  </div>
+  <div class="hero">
+    <h1 id="heroTitle">Speak Moroccan Darija!</h1>
+    <p id="heroText">Learn the Moroccan language step by step. Discover useful words, everyday expressions, conversations and pronunciation.</p>
+    <button class="main-btn" onclick="startLearning()" id="startButton">Start learning</button>
+  </div>
 </header>
 
-<div class="hero">
-
-  <h1 id="heroTitle">Discover Moroccan Darija!</h1>
-
-  <p id="heroText">Learn the Moroccan language with easy lessons, useful phrases and fun quizzes.</p>
-
-  <button onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})" id="startButton">Start learning</button>
-
-</div>
-
-<section>
-
-  <h2 id="aboutTitle">Welcome!</h2>
-
-  <p class="intro" id="aboutText">Welcome to your first step into Moroccan culture. Learn everyday words and expressions at your own pace.</p>
-
-</section>
-
-<section id="lessons">
-
-  <h2 id="lessonTitle">First lesson: Basic words</h2>
-
-  <div class="grid">
-
-    <div class="card">
-
-      <h3 id="word1">Hello</h3>
-
-      <p class="darija">سلام</p>
-
-      <p class="translation">Salam</p>
-
-      <p class="translation" id="meaning1">Hello</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3 id="word2">Thank you</h3>
-
-      <p class="darija">شكراً</p>
-
-      <p class="translation">Shukran</p>
-
-      <p class="translation" id="meaning2">Thank you</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3 id="word3">How are you?</h3>
-
-      <p class="darija">لاباس؟</p>
-
-      <p class="translation">Labas?</p>
-
-      <p class="translation" id="meaning3">How are you?</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3 id="word4">Good</h3>
-
-      <p class="darija">بخير</p>
-
-      <p class="translation">Bikhir</p>
-
-      <p class="translation" id="meaning4">I am fine</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3 id="word5">Yes</h3>
-
-      <p class="darija">نعم</p>
-
-      <p class="translation">Iyyeh</p>
-
-      <p class="translation" id="meaning5">Yes</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3 id="word6">No</h3>
-
-      <p class="darija">لا</p>
-
-      <p class="translation">La</p>
-
-      <p class="translation" id="meaning6">No</p>
-
-    </div>
-
+<main class="container">
+  <div class="stats">
+    <div class="stat"><strong id="lessonCount">12</strong><span id="statLessons">Lessons</span></div>
+    <div class="stat"><strong>3</strong><span id="statLevels">Learning levels</span></div>
+    <div class="stat"><strong id="completedCount">0</strong><span id="statCompleted">Completed lessons</span></div>
   </div>
 
-</section>
-
-<section>
-
-  <h2 id="quizTitle">Test your knowledge!</h2>
-
-  <div class="quiz">
-
-    <h3 id="question">What does "Shukran" mean?</h3>
-
-    <button onclick="answer(false)" id="option1">Hello</button>
-
-    <button onclick="answer(true)" id="option2">Thank you</button>
-
-    <button onclick="answer(false)" id="option3">Goodbye</button>
-
-    <p id="result"></p>
-
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search words or lessons..." oninput="renderLessonList()">
   </div>
 
-</section>
+  <div class="layout">
+    <aside class="panel">
+      <h2 id="levelsHeading">Your learning path</h2>
+      <button class="level-btn active" onclick="chooseLevel('A1',this)">A1 - Beginner</button>
+      <button class="level-btn" onclick="chooseLevel('A2',this)">A2 - Elementary</button>
+      <button class="level-btn" onclick="chooseLevel('B1',this)">B1 - Intermediate</button>
+      <div class="lesson-list" id="lessonList"></div>
+    </aside>
+
+    <section class="content-card" id="lessonContent">
+      <span class="badge">WELCOME</span>
+      <h2 class="lesson-title">Welcome to Learn Moroccan Darija</h2>
+      <p class="lesson-description">Choose a lesson from the left to begin your journey.</p>
+      <p>Every lesson includes vocabulary, useful phrases, a conversation and a quiz.</p>
+    </section>
+  </div>
+</main>
 
 <footer>
-
-  <p>🇲🇦 Learn Moroccan Darija</p>
-
-  <p id="footerText">Learn a language. Discover a culture.</p>
-
-  <p>© 2026 Learn Moroccan Darija</p>
-
+  <h2>Learn Moroccan Darija</h2>
+  <p>Discover the language. Understand the culture. Speak with confidence.</p>
+  <p>Made for curious learners around the world.</p>
 </footer>
 
 <script>
+const lessons = [
+{
+ id:1, level:"A1", title:"Greetings and basic expressions",
+ description:"Learn how to greet people and use polite expressions.",
+ words:[
+ ["Salam","Hello","Bonjour"],
+ ["Labas?","How are you?","Ca va ?"],
+ ["Labas, hamdullah","Fine, thank God","Ca va, Dieu merci"],
+ ["Sbah lkhir","Good morning","Bonjour"],
+ ["Msa lkhir","Good evening","Bonsoir"],
+ ["Bslama","Goodbye","Au revoir"],
+ ["Chokran","Thank you","Merci"],
+ ["Afak","Please","S'il vous plait"],
+ ["Smah lia","Excuse me","Excusez-moi"],
+ ["La bas?","Are you okay?","Tout va bien ?"]
+ ],
+ phrases:[
+ ["Salam, labas?","Hello, how are you?","Bonjour, ca va ?"],
+ ["Labas, chokran. W nta?","Fine, thank you. And you?","Ca va, merci. Et toi ?"],
+ ["Sbah lkhir!","Good morning!","Bonjour !"],
+ ["Bslama, nchoufek men be3d.","Goodbye, see you later.","Au revoir, a bientot."]
+ ],
+ dialogue:[
+ ["Amina","Salam! Labas?","Hello! How are you?","Bonjour ! Ca va ?"],
+ ["Youssef","Labas, hamdullah. W nti?","Fine, thank God. And you?","Ca va, Dieu merci. Et toi ?"],
+ ["Amina","Hta ana labas, chokran.","I am fine too, thank you.","Moi aussi, ca va, merci."],
+ ["Youssef","Bslama!","Goodbye!","Au revoir !"]
+ ],
+ quiz:[
+ {q:"What does 'Chokran' mean?",o:["Goodbye","Thank you","Good morning"],a:1},
+ {q:"How do you say hello?",o:["Salam","Bslama","Afak"],a:0},
+ {q:"What does 'Labas?' mean?",o:["How are you?","Where are you?","How old are you?"],a:0}
+ ]
+},
+{
+ id:2, level:"A1", title:"Introducing yourself",
+ description:"Introduce yourself, say your name and where you come from.",
+ words:[
+ ["Smiti","My name is","Je m'appelle"],
+ ["Chno smitek?","What is your name?","Comment tu t'appelles ?"],
+ ["Ana","I am","Je suis"],
+ ["Nta","You (masculine)","Tu (masculin)"],
+ ["Nti","You (feminine)","Tu (feminin)"],
+ ["Mgharbi","Moroccan","Marocain"],
+ ["Fransi","French","Francais"],
+ ["Fin sakn?","Where do you live?","Ou habites-tu ?"],
+ ["Saken f Paris","I live in Paris","J'habite a Paris"],
+ ["Tcherrfna","Nice to meet you","Enchanté"]
+ ],
+ phrases:[
+ ["Smiti Adam.","My name is Adam.","Je m'appelle Adam."],
+ ["Ana men lmaghrib.","I am from Morocco.","Je viens du Maroc."],
+ ["Ana saken f Paris.","I live in Paris.","J'habite a Paris."],
+ ["Tcherrfna.","Nice to meet you.","Enchanté."]
+ ],
+ dialogue:[
+ ["Sara","Salam, chno smitek?","Hello, what is your name?","Bonjour, comment tu t'appelles ?"],
+ ["Adam","Smiti Adam. W nti?","My name is Adam. And you?","Je m'appelle Adam. Et toi ?"],
+ ["Sara","Smiti Sara. Menin nta?","My name is Sara. Where are you from?","Je m'appelle Sara. Tu viens d'ou ?"],
+ ["Adam","Ana men lmaghrib.","I am from Morocco.","Je viens du Maroc."]
+ ],
+ quiz:[
+ {q:"How do you say 'My name is Adam'?",o:["Smiti Adam","Labas Adam","Chokran Adam"],a:0},
+ {q:"What does 'Fin sakn?' mean?",o:["Where do you live?","What is your name?","How old are you?"],a:0},
+ {q:"What does 'Ana men lmaghrib' mean?",o:["I live in France","I am from Morocco","I speak English"],a:1}
+ ]
+},
+{
+ id:3, level:"A1", title:"Numbers and time",
+ description:"Learn numbers, ask about the time and talk about age.",
+ words:[
+ ["Wahed","One","Un"],
+ ["Jouj","Two","Deux"],
+ ["Tlata","Three","Trois"],
+ ["Reb3a","Four","Quatre"],
+ ["Khamsa","Five","Cinq"],
+ ["Setta","Six","Six"],
+ ["Seb3a","Seven","Sept"],
+ ["Tmenya","Eight","Huit"],
+ ["Tes3oud","Nine","Neuf"],
+ ["3echra","Ten","Dix"],
+ ["Chhal f sa3a?","What time is it?","Quelle heure est-il ?"],
+ ["Daba","Now","Maintenant"]
+ ],
+ phrases:[
+ ["Chhal f sa3a daba?","What time is it now?","Quelle heure est-il maintenant ?"],
+ ["3andi tmenya 3am.","I am eight years old.","J'ai huit ans."],
+ ["Nchoufek ghdda.","See you tomorrow.","A demain."],
+ ["Lyoum nhar zwin.","Today is a beautiful day.","Aujourd'hui est une belle journee."]
+ ],
+ dialogue:[
+ ["Omar","Chhal f sa3a?","What time is it?","Quelle heure est-il ?"],
+ ["Nadia","Tmenya d sbah.","It is eight in the morning.","Il est huit heures du matin."],
+ ["Omar","Chokran!","Thank you!","Merci !"]
+ ],
+ quiz:[
+ {q:"What does 'Jouj' mean?",o:["One","Two","Three"],a:1},
+ {q:"What does 'Daba' mean?",o:["Yesterday","Tomorrow","Now"],a:2},
+ {q:"How do you ask the time?",o:["Chhal f sa3a?","Chno smitek?","Fin sakn?"],a:0}
+ ]
+},
+{
+ id:4, level:"A2", title:"Food and restaurants",
+ description:"Order food, ask for a menu and talk about meals.",
+ words:[
+ ["Lmakla","Food","La nourriture"],
+ ["Lma","Water","L'eau"],
+ ["Khobz","Bread","Pain"],
+ ["Djaj","Chicken","Poulet"],
+ ["L7em","Meat","Viande"],
+ ["Khodra","Vegetables","Legumes"],
+ ["Salata","Salad","Salade"],
+ ["Atay","Tea","The"],
+ ["Qhwa","Coffee","Cafe"],
+ ["L7sab","The bill","L'addition"],
+ ["Bnin","Delicious","Delicieux"],
+ ["Jou3an","Hungry","Affame"]
+ ],
+ phrases:[
+ ["Bghit menu afak.","I would like a menu, please.","Je voudrais un menu, s'il vous plait."],
+ ["Bghit lma.","I would like water.","Je voudrais de l'eau."],
+ ["Had lmakla bnina.","This food is delicious.","Ce plat est delicieux."],
+ ["L7sab afak.","The bill, please.","L'addition, s'il vous plait."],
+ ["Chno kayn lyoum?","What is available today?","Qu'est-ce qu'il y a aujourd'hui ?"]
+ ],
+ dialogue:[
+ ["Customer","Salam, bghit menu afak.","Hello, I would like a menu, please.","Bonjour, je voudrais un menu, s'il vous plait."],
+ ["Waiter","Marhba, ach bghiti?","Welcome, what would you like?","Bienvenue, que desirez-vous ?"],
+ ["Customer","Bghit djaj w salata.","I would like chicken and salad.","Je voudrais du poulet et de la salade."],
+ ["Waiter","Wach bghiti chi haja okhra?","Would you like anything else?","Vous desirez autre chose ?"],
+ ["Customer","La, chokran.","No, thank you.","Non, merci."]
+ ],
+ quiz:[
+ {q:"What does 'Lma' mean?",o:["Water","Bread","Tea"],a:0},
+ {q:"How do you ask for the bill?",o:["L7sab afak","Bghit atay","Fin sakn?"],a:0},
+ {q:"What does 'Bnin' mean?",o:["Expensive","Delicious","Cold"],a:1}
+ ]
+},
+{
+ id:5, level:"A2", title:"Shopping and money",
+ description:"Ask about prices, buy things and understand basic shopping expressions.",
+ words:[
+ ["Chhal taman?","How much does it cost?","Combien ca coute ?"],
+ ["Ghali","Expensive","Cher"],
+ ["Rkhis","Cheap","Pas cher"],
+ ["Flous","Money","Argent"],
+ ["Souq","Market","Marche"],
+ ["L7wayej","Clothes","Vetements"],
+ ["Kbir","Big","Grand"],
+ ["Sghir","Small","Petit"],
+ ["Bghit","I want","Je veux"],
+ ["Ma bghitch","I do not want","Je ne veux pas"],
+ ["Nqes taman","Reduce the price","Baisser le prix"],
+ ["Hada","This (masculine)","Ceci (masculin)"]
+ ],
+ phrases:[
+ ["Chhal taman dyal hada?","How much is this?","Combien coute ceci ?"],
+ ["Taman ghali bzaf.","The price is very expensive.","Le prix est tres cher."],
+ ["Momkin tnqes taman?","Can you lower the price?","Pouvez-vous baisser le prix ?"],
+ ["Bghit nchri had l7wayej.","I want to buy these clothes.","Je veux acheter ces vetements."]
+ ],
+ dialogue:[
+ ["Customer","Salam, chhal taman dyal hada?","Hello, how much is this?","Bonjour, combien coute ceci ?"],
+ ["Seller","Taman howa 100 dirham.","The price is 100 dirhams.","Le prix est de 100 dirhams."],
+ ["Customer","Ghali bzaf! Momkin tnqes?","Very expensive! Can you lower it?","C'est tres cher ! Pouvez-vous baisser le prix ?"],
+ ["Seller","Nqes lik chwiya.","I will reduce it a little.","Je vais baisser un peu."]
+ ],
+ quiz:[
+ {q:"What does 'Ghali' mean?",o:["Cheap","Expensive","Free"],a:1},
+ {q:"What does 'Flous' mean?",o:["Money","Food","Clothes"],a:0},
+ {q:"How do you say 'I want'?",o:["Ma bghitch","Bghit","Safi"],a:1}
+ ]
+},
+{
+ id:6, level:"A2", title:"Daily life and directions",
+ description:"Talk about your routine and ask people for directions.",
+ words:[
+ ["Dar","House","Maison"],
+ ["Khdma","Work","Travail"],
+ ["Qraya","Studies","Etudes"],
+ ["Znqa","Street","Rue"],
+ ["Ymin","Right","Droite"],
+ ["Lissar","Left","Gauche"],
+ ["Nishan","Straight","Tout droit"],
+ ["Qrib","Near","Pres"],
+ ["B3id","Far","Loin"],
+ ["Sbah","Morning","Matin"],
+ ["L3chiya","Afternoon","Apres-midi"],
+ ["L3chiya","Evening","Soiree"]
+ ],
+ phrases:[
+ ["Fin kayn station?","Where is the station?","Ou se trouve la station ?"],
+ ["Sir nishan.","Go straight.","Va tout droit."],
+ ["Dour 3la limin.","Turn right.","Tourne a droite."],
+ ["Kanfiq m3a sbah.","I wake up in the morning.","Je me reveille le matin."],
+ ["Kanqra f lmdrasa.","I study at school.","J'etudie a l'ecole."]
+ ],
+ dialogue:[
+ ["Visitor","Smah lia, fin kayna station?","Excuse me, where is the station?","Excusez-moi, ou est la station ?"],
+ ["Local","Sir nishan, men be3d dour 3la limin.","Go straight, then turn right.","Va tout droit, puis tourne a droite."],
+ ["Visitor","Wash hiya b3ida?","Is it far?","Est-ce loin ?"],
+ ["Local","La, qriba.","No, it is near.","Non, c'est pres."]
+ ],
+ quiz:[
+ {q:"What does 'Ymin' mean?",o:["Left","Right","Straight"],a:1},
+ {q:"What does 'Dar' mean?",o:["House","School","Market"],a:0},
+ {q:"How do you say 'Go straight'?",o:["Sir nishan","Dour 3la limin","Bslama"],a:0}
+ ]
+},
+{
+ id:7, level:"B1", title:"Giving opinions",
+ description:"Express your opinion, agree or disagree politely.",
+ words:[
+ ["Kanban lia","I think","Je pense"],
+ ["Ra2yi","My opinion","Mon avis"],
+ ["Mtafq","I agree","Je suis d'accord"],
+ ["Machi mtafq","I disagree","Je ne suis pas d'accord"],
+ ["Hit","Because","Parce que"],
+ ["Walakin","But","Mais"],
+ ["Momkin","Possible","Possible"],
+ ["Darori","Necessary","Necessaire"],
+ ["Mzyan","Good","Bien"],
+ ["Mochkil","Problem","Probleme"],
+ ["Fekra","Idea","Idee"],
+ ["Ntiija","Result","Resultat"]
+ ],
+ phrases:[
+ ["Kanban lia had lfikra mzyana.","I think this idea is good.","Je pense que cette idee est bonne."],
+ ["Ana mtafq m3ak.","I agree with you.","Je suis d'accord avec toi."],
+ ["Machi mtafq, walakin kan7tarem ra2yek.","I disagree, but I respect your opinion.","Je ne suis pas d'accord, mais je respecte ton avis."],
+ ["Hadchi darori hit mohim.","This is necessary because it is important.","C'est necessaire parce que c'est important."]
+ ],
+ dialogue:[
+ ["Adam","Kanban lia l9raya online mzyana.","I think online learning is good.","Je pense que l'apprentissage en ligne est bien."],
+ ["Sara","Ana mtafqa m3ak, walakin khas tan9im.","I agree, but organization is needed.","Je suis d'accord, mais il faut de l'organisation."],
+ ["Adam","S7i7, hadchi mohim.","That's true, this is important.","C'est vrai, c'est important."]
+ ],
+ quiz:[
+ {q:"What does 'Walakin' mean?",o:["Because","But","Therefore"],a:1},
+ {q:"What does 'Mtafq' mean?",o:["I agree","I forget","I work"],a:0},
+ {q:"What does 'Hit' mean?",o:["Where","When","Because"],a:2}
+ ]
+},
+{
+ id:8, level:"B1", title:"Experiences and memories",
+ description:"Talk about the past and describe experiences.",
+ words:[
+ ["Lbare7","Yesterday","Hier"],
+ ["Qbel","Before","Avant"],
+ ["Daba","Now","Maintenant"],
+ ["Mlli","When","Quand"],
+ ["Tajriba","Experience","Experience"],
+ ["Dikra","Memory","Souvenir"],
+ ["Safert","I travelled","J'ai voyage"],
+ ["Chft","I saw","J'ai vu"],
+ ["T3ellemt","I learned","J'ai appris"],
+ ["Fkert","I remembered","Je me suis souvenu"],
+ ["Far7an","Happy","Heureux"],
+ ["Mertah","Comfortable","A l'aise"]
+ ],
+ phrases:[
+ ["Lbare7 mchit l souq.","Yesterday I went to the market.","Hier, je suis alle au marche."],
+ ["T3ellemt bzaf dyal l7wayej.","I learned many things.","J'ai appris beaucoup de choses."],
+ ["Dikra zwina ma kannsahach.","A beautiful memory I will not forget.","Un beau souvenir que je n'oublie pas."],
+ ["Safert m3a s7abi.","I travelled with my friends.","J'ai voyage avec mes amis."]
+ ],
+ dialogue:[
+ ["Sara","Wash 3mrek saferti l Marrakesh?","Have you ever travelled to Marrakesh?","As-tu deja voyage a Marrakech ?"],
+ ["Omar","Ah, safert tema l3am li fat.","Yes, I travelled there last year.","Oui, j'y ai voyage l'annee derniere."],
+ ["Sara","Kifach l9itiha?","How did you find it?","Comment as-tu trouve la ville ?"],
+ ["Omar","Kanat tajriba zwina bzaf.","It was a very nice experience.","C'etait une tres belle experience."]
+ ],
+ quiz:[
+ {q:"What does 'Lbare7' mean?",o:["Tomorrow","Yesterday","Today"],a:1},
+ {q:"What does 'Tajriba' mean?",o:["Experience","School","Price"],a:0},
+ {q:"What does 'Safert' mean?",o:["I travelled","I ate","I slept"],a:0}
+ ]
+},
+{
+ id:9, level:"B1", title:"Future plans and ambitions",
+ description:"Speak about plans, dreams and future goals.",
+ words:[
+ ["Ghadi","Going to / will","Je vais"],
+ ["Lmosta9bal","The future","Le futur"],
+ ["Lhadaf","Goal","Objectif"],
+ ["7elm","Dream","Reve"],
+ ["Nja7","Success","Reussite"],
+ ["Khdma","Work","Travail"],
+ ["Nqra","I study","J'etudie"],
+ ["Nwlli","I will become","Je deviendrai"],
+ ["N7awel","I will try","Je vais essayer"],
+ ["Inchaallah","God willing","Si Dieu le veut"],
+ ["Mosta3ed","Ready","Pret"],
+ ["Mosta9bel","Future","Avenir"]
+ ],
+ phrases:[
+ ["Ghadi nqra lyoum.","I am going to study today.","Je vais etudier aujourd'hui."],
+ ["Bghit nwlli programmeur.","I want to become a programmer.","Je veux devenir programmeur."],
+ ["3andi hadaf kbir.","I have a big goal.","J'ai un grand objectif."],
+ ["Ghadi n7awel bach nja7.","I will try to succeed.","Je vais essayer de reussir."],
+ ["Inchaallah ghadi nwasel l7elmi.","God willing, I will achieve my dream.","Si Dieu le veut, je vais realiser mon reve."]
+ ],
+ dialogue:[
+ ["Adam","Chno homa l ahdaf dyalek?","What are your goals?","Quels sont tes objectifs ?"],
+ ["Youssef","Bghit nkemmel 9rayti w nl9a khdma.","I want to finish my studies and find a job.","Je veux terminer mes etudes et trouver un travail."],
+ ["Adam","Chno bghiti twlli?","What do you want to become?","Que veux-tu devenir ?"],
+ ["Youssef","Bghit nwlli programmeur.","I want to become a programmer.","Je veux devenir programmeur."]
+ ],
+ quiz:[
+ {q:"What does 'Ghadi' mean?",o:["Yesterday","Going to / will","Never"],a:1},
+ {q:"What does 'Lhadaf' mean?",o:["Goal","Food","Street"],a:0},
+ {q:"What does 'Nja7' mean?",o:["Problem","Success","Memory"],a:1}
+ ]
+},
+{
+ id:10, level:"A1", title:"Family and people",
+ description:"Talk about your family and the people around you.",
+ words:[
+ ["Lwalid","Father","Pere"],
+ ["Lwalida","Mother","Mere"],
+ ["Khouya","My brother","Mon frere"],
+ ["Khti","My sister","Ma soeur"],
+ ["Sahbi","My friend","Mon ami"],
+ ["Sahbti","My female friend","Mon amie"],
+ ["Weld","Boy / son","Garcon / fils"],
+ ["Bent","Girl / daughter","Fille"],
+ ["3a2ila","Family","Famille"],
+ ["Sghir","Young / small","Petit"],
+ ["Kbir","Old / big","Grand"],
+ ["M3a","With","Avec"]
+ ],
+ phrases:[
+ ["3andi khouya wa7ed.","I have one brother.","J'ai un frere."],
+ ["3a2ilti kbira.","My family is big.","Ma famille est grande."],
+ ["Khti sakna f Paris.","My sister lives in Paris.","Ma soeur habite a Paris."],
+ ["Hada sahbi.","This is my friend.","C'est mon ami."]
+ ],
+ dialogue:[
+ ["Nadia","Ch7al men kh w kht 3andek?","How many brothers and sisters do you have?","Combien de freres et soeurs as-tu ?"],
+ ["Adam","3andi jouj khout w khti wa7da.","I have two brothers and one sister.","J'ai deux freres et une soeur."],
+ ["Nadia","Zwin!","Nice!","Super !"]
+ ],
+ quiz:[
+ {q:"What does 'Khti' mean?",o:["My sister","My brother","My father"],a:0},
+ {q:"What does '3a2ila' mean?",o:["School","Family","Friend"],a:1},
+ {q:"What does 'Sahbi' mean?",o:["My friend","My mother","My teacher"],a:0}
+ ]
+},
+{
+ id:11, level:"A2", title:"Transport and travel",
+ description:"Use useful expressions when travelling around Morocco.",
+ words:[
+ ["Tomobil","Car","Voiture"],
+ ["Train","Train","Train"],
+ ["Tobis","Bus","Bus"],
+ ["Taxi","Taxi","Taxi"],
+ ["Matar","Airport","Aeroport"],
+ ["Station","Station","Gare"],
+ ["Tذkira","Ticket","Billet"],
+ ["Safar","Travel","Voyage"],
+ ["Fin?","Where?","Ou ?"],
+ ["Wssel","Arrive","Arriver"],
+ ["Mcha","Went","Est parti"],
+ ["Bghit nmchi","I want to go","Je veux aller"]
+ ],
+ phrases:[
+ ["Bghit nmchi l station.","I want to go to the station.","Je veux aller a la gare."],
+ ["Fin kayn l matar?","Where is the airport?","Ou se trouve l'aeroport ?"],
+ ["Chhal taman dyal taxi?","How much is the taxi?","Combien coute le taxi ?"],
+ ["Imta ghadi yji tobis?","When will the bus arrive?","Quand le bus va-t-il arriver ?"]
+ ],
+ dialogue:[
+ ["Traveller","Smah lia, bghit nmchi l matar.","Excuse me, I want to go to the airport.","Excusez-moi, je veux aller a l'aeroport."],
+ ["Driver","Wakha, rkeb m3aya.","Okay, get in.","D'accord, montez."],
+ ["Traveller","Chhal taman?","How much?","Combien ?"],
+ ["Driver","50 dirham.","50 dirhams.","50 dirhams."]
+ ],
+ quiz:[
+ {q:"What does 'Matar' mean?",o:["Airport","Market","House"],a:0},
+ {q:"What does 'Tobis' mean?",o:["Train","Bus","Car"],a:1},
+ {q:"How do you say 'I want to go'?",o:["Bghit nmchi","Bslama","Chokran"],a:0}
+ ]
+},
+{
+ id:12, level:"B1", title:"Work and communication",
+ description:"Talk about work, skills and professional communication.",
+ words:[
+ ["Khedma","Work","Travail"],
+ ["Mou9abla","Interview","Entretien"],
+ ["Tajriba","Experience","Experience"],
+ ["Mahara","Skill","Competence"],
+ ["Maktab","Office","Bureau"],
+ ["Zميل","Colleague","Collegue"],
+ ["Modir","Manager","Responsable"],
+ ["Waqt","Time","Temps"],
+ ["Mochkil","Problem","Probleme"],
+ ["7ell","Solution","Solution"],
+ ["Mowadaf","Employee","Employe"],
+ ["Mosta3ed","Ready","Pret"]
+ ],
+ phrases:[
+ ["3andi tajriba f had lmajال.","I have experience in this field.","J'ai de l'experience dans ce domaine."],
+ ["Ana mosta3ed nkhdem.","I am ready to work.","Je suis pret a travailler."],
+ ["Bghit nt3ellem mahara jdida.","I want to learn a new skill.","Je veux apprendre une nouvelle competence."],
+ ["Khasna nl9aw 7ell.","We need to find a solution.","Nous devons trouver une solution."],
+ ["Kan7tarem lwa9t.","I respect time.","Je respecte le temps."]
+ ],
+ dialogue:[
+ ["Manager","Wash nta mosta3ed tkhdem m3ana?","Are you ready to work with us?","Es-tu pret a travailler avec nous ?"],
+ ["Candidate","Ah, ana mosta3ed.","Yes, I am ready.","Oui, je suis pret."],
+ ["Manager","Chno homa lmaharat dyalek?","What are your skills?","Quelles sont tes competences ?"],
+ ["Candidate","Kan3ref nst3mel l ordinateur w nt3ellem bser3a.","I can use a computer and learn quickly.","Je sais utiliser un ordinateur et apprendre rapidement."]
+ ],
+ quiz:[
+ {q:"What does 'Mou9abla' mean?",o:["Interview","Holiday","Airport"],a:0},
+ {q:"What does 'Mahara' mean?",o:["Skill","Street","Family"],a:0},
+ {q:"What does '7ell' mean?",o:["Problem","Solution","Work"],a:1}
+ ]
+}
+];
 
-let french = false;
+let currentLevel = "A1";
+let currentLesson = lessons[0];
+let currentLanguage = "en";
+let completedLessons = [];
+let quizAnswers = {};
 
-function changeLanguage(){
-
-  french = !french;
-
-  const t = french ? {
-
-    button:"English",
-
-    hero:"Découvrez la darija marocaine !",
-
-    heroText:"Apprenez la langue marocaine avec des leçons faciles et des expressions utiles.",
-
-    start:"Commencer",
-
-    about:"Bienvenue !",
-
-    aboutText:"Découvrez la culture marocaine et apprenez les expressions du quotidien à votre rythme.",
-
-    lesson:"Première leçon : Les mots de base",
-
-    words:["Bonjour","Merci","Comment allez-vous ?","Je vais bien","Oui","Non"],
-
-    meanings:["Bonjour","Merci","Comment allez-vous ?","Je vais bien","Oui","Non"],
-
-    quiz:"Testez vos connaissances !",
-
-    question:'Que signifie « Shukran » ?',
-
-    options:["Bonjour","Merci","Au revoir"],
-
-    footer:"Apprenez une langue. Découvrez une culture."
-
-  } : {
-
-    button:"Français",
-
-    hero:"Discover Moroccan Darija!",
-
-    heroText:"Learn the Moroccan language with easy lessons, useful phrases and fun quizzes.",
-
-    start:"Start learning",
-
-    about:"Welcome!",
-
-    aboutText:"Welcome to your first step into Moroccan culture. Learn everyday words and expressions at your own pace.",
-
-    lesson:"First lesson: Basic words",
-
-    words:["Hello","Thank you","How are you?","Good","Yes","No"],
-
-    meanings:["Hello","Thank you","How are you?","I am fine","Yes","No"],
-
-    quiz:"Test your knowledge!",
-
-    question:'What does "Shukran" mean?',
-
-    options:["Hello","Thank you","Goodbye"],
-
-    footer:"Learn a language. Discover a culture."
-
-  };
-
-  document.getElementById("languageButton").textContent=t.button;
-
-  document.getElementById("heroTitle").textContent=t.hero;
-
-  document.getElementById("heroText").textContent=t.heroText;
-
-  document.getElementById("startButton").textContent=t.start;
-
-  document.getElementById("aboutTitle").textContent=t.about;
-
-  document.getElementById("aboutText").textContent=t.aboutText;
-
-  document.getElementById("lessonTitle").textContent=t.lesson;
-
-  document.getElementById("quizTitle").textContent=t.quiz;
-
-  document.getElementById("question").textContent=t.question;
-
-  document.getElementById("footerText").textContent=t.footer;
-
-  for(let i=1;i<=6;i++){
-
-    document.getElementById("word"+i).textContent=t.words[i-1];
-
-    document.getElementById("meaning"+i).textContent=t.meanings[i-1];
-
-  }
-
-  for(let i=1;i<=3;i++){
-
-    document.getElementById("option"+i).textContent=t.options[i-1];
-
-  }
-
-  document.getElementById("result").textContent="";
-
+function t(en,fr) {
+ return currentLanguage === "fr" ? fr : en;
 }
 
-function answer(correct){
-
-  const messages = french
-
-    ? ["Bravo ! Bonne réponse 🎉","Pas tout à fait. Réessayez !"]
-
-    : ["Correct! Well done 🎉","Not quite. Try again!"];
-
-  document.getElementById("result").textContent =
-
-    correct ? messages[0] : messages[1];
-
+function startLearning() {
+ document.getElementById("lessonList").scrollIntoView({behavior:"smooth"});
+ openLesson(1);
 }
 
+function chooseLevel(level,button) {
+ currentLevel = level;
+ document.querySelectorAll(".level-btn").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderLessonList();
+ const first = lessons.find(l=>l.level===level);
+ if(first) openLesson(first.id);
+}
+
+function renderLessonList() {
+ const list = document.getElementById("lessonList");
+ const search = document.getElementById("searchInput").value.toLowerCase();
+ const filtered = lessons.filter(l=>
+  l.level===currentLevel &&
+  (l.title.toLowerCase().includes(search) ||
+   l.description.toLowerCase().includes(search) ||
+   l.words.some(w=>w.join(" ").toLowerCase().includes(search)))
+ );
+ list.innerHTML = "";
+ if(filtered.length===0) {
+  list.innerHTML = "<p>No lessons found.</p>";
+  return;
+ }
+ filtered.forEach(lesson=>{
+  const button = document.createElement("button");
+  button.className = "lesson-btn" + (currentLesson.id===lesson.id ? " active":"");
+  button.textContent = (completedLessons.includes(lesson.id) ? "✓ " : "") + lesson.id + ". " + lesson.title;
+  button.onclick = ()=>openLesson(lesson.id);
+  list.appendChild(button);
+ });
+}
+
+function openLesson(id) {
+ const lesson = lessons.find(l=>l.id===id);
+ if(!lesson) return;
+ currentLesson = lesson;
+ renderLessonList();
+ renderLesson();
+}
+
+function speak(text) {
+ if(!("speechSynthesis" in window)) {
+  alert(t("Speech is not supported by this browser.","La lecture vocale n'est pas prise en charge par ce navigateur."));
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = "fr-FR";
+ utterance.rate = 0.82;
+ window.speechSynthesis.speak(utterance);
+}
+
+function renderLesson() {
+ const l = currentLesson;
+ const content = document.getElementById("lessonContent");
+ let html = `
+ <span class="badge">${l.level} LEVEL</span>
+ <h1 class="lesson-title">${l.title}</h1>
+ <p class="lesson-description">${l.description}</p>
+ <div class="progress"><div class="progress-bar" style="width:${completedLessons.includes(l.id)?100:0}%"></div></div>
+ <button class="main-btn" onclick="speak('${escapeSpeak(l.words[0][0])}')">${t("Hear pronunciation","Ecouter la prononciation")}</button>
+ <h2 class="section-title">${t("Vocabulary","Vocabulaire")}</h2>
+ <div class="word-grid">`;
+ l.words.forEach(w=>{
+  html += `
+  <div class="word-card">
+   <div class="darija">${w[0]}</div>
+   <div class="translation">${currentLanguage==="fr"?w[2]:w[1]}</div>
+   <button class="small-btn" onclick="speak('${escapeSpeak(w[0])}')">${t("Listen","Ecouter")}</button>
+  </div>`;
+ });
+ html += `</div><h2 class="section-title">${t("Useful phrases","Expressions utiles")}</h2>`;
+ l.phrases.forEach(p=>{
+  html += `
+  <div class="word-card" style="margin-bottom:10px">
+   <div class="darija">${p[0]}</div>
+   <div class="translation">${currentLanguage==="fr"?p[2]:p[1]}</div>
+   <button class="small-btn" onclick="speak('${escapeSpeak(p[0])}')">${t("Listen","Ecouter")}</button>
+  </div>`;
+ });
+ html += `<h2 class="section-title">${t("Conversation practice","Pratique de conversation")}</h2>`;
+ l.dialogue.forEach(d=>{
+  html += `
+  <div class="dialogue-line">
+   <strong>${d[0]}</strong>
+   <div class="darija">${d[1]}</div>
+   <div class="dialogue-translation">${currentLanguage==="fr"?d[3]:d[2]}</div>
+   <button class="small-btn" onclick="speak('${escapeSpeak(d[1])}')">${t("Listen","Ecouter")}</button>
+  </div>`;
+ });
+ html += `<h2 class="section-title">${t("Test your knowledge","Testez vos connaissances")}</h2>
+ <p>${t("Choose the correct answer for each question.","Choisissez la bonne reponse pour chaque question.")}</p>`;
+ l.quiz.forEach((q,index)=>{
+  html += `<div class="quiz-question" id="question-${index}">
+  <strong>${index+1}. ${q.q}</strong>`;
+  q.o.forEach((option,i)=>{
+   html += `<button class="quiz-option" onclick="answerQuestion(${index},${i})">${option}</button>`;
+  });
+  html += `<div class="feedback" id="feedback-${index}"></div></div>`;
+ });
+ html += `
+ <button class="main-btn" onclick="finishQuiz()">${t("Finish lesson","Terminer la lecon")}</button>
+ <p id="quizResult"></p>
+ <button class="main-btn" onclick="nextLesson()">${t("Next lesson","Lecon suivante")} →</button>`;
+ content.innerHTML = html;
+ quizAnswers = {};
+}
+
+function escapeSpeak(value) {
+ return value.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+function answerQuestion(questionIndex,selectedIndex) {
+ const question = currentLesson.quiz[questionIndex];
+ const feedback = document.getElementById("feedback-"+questionIndex);
+ const buttons = document.querySelectorAll("#question-"+questionIndex+" .quiz-option");
+ buttons.forEach((b,i)=>{
+  b.disabled = true;
+  if(i===question.a) b.classList.add("correct");
+  if(i===selectedIndex && i!==question.a) b.classList.add("wrong");
+ });
+ if(selectedIndex===question.a) {
+  feedback.textContent = t("Correct! Well done.","Correct ! Bien joue.");
+  feedback.style.color = "#087f5b";
+ } else {
+  feedback.textContent = t("Not quite. The correct answer is: ","Pas tout a fait. La bonne reponse est : ")+question.o[question.a];
+  feedback.style.color = "#b42318";
+ }
+ quizAnswers[questionIndex] = selectedIndex;
+}
+
+function finishQuiz() {
+ let score = 0;
+ currentLesson.quiz.forEach((q,i)=>{
+  if(quizAnswers[i]===q.a) score++;
+ });
+ const result = document.getElementById("quizResult");
+ result.textContent = t("Your score: ","Votre score : ")+score+"/"+currentLesson.quiz.length;
+ if(score===currentLesson.quiz.length) {
+  if(!completedLessons.includes(currentLesson.id)) completedLessons.push(currentLesson.id);
+  result.textContent += " - "+t("Excellent! Lesson completed.","Excellent ! Lecon terminee.");
+  document.querySelector(".progress-bar").style.width = "100%";
+  document.getElementById("completedCount").textContent = completedLessons.length;
+  renderLessonList();
+ } else {
+  result.textContent += " - "+t("Review the lesson and try again.","Revisez la lecon et reessayez.");
+ }
+}
+
+function nextLesson() {
+ const next = lessons.find(l=>l.level===currentLevel && l.id>currentLesson.id);
+ if(next) {
+  openLesson(next.id);
+ } else {
+  alert(t("You have reached the end of this level! Choose another level to continue.","Vous avez termine ce niveau ! Choisissez un autre niveau pour continuer."));
+ }
+}
+
+document.getElementById("languageSelect").addEventListener("change",function() {
+ currentLanguage = this.value;
+ updateInterface();
+ renderLesson();
+});
+
+function updateInterface() {
+ document.getElementById("heroTitle").textContent = t("Speak Moroccan Darija!","Parlez darija marocaine !");
+ document.getElementById("heroText").textContent = t(
+  "Learn the Moroccan language step by step. Discover useful words, everyday expressions, conversations and pronunciation.",
+  "Apprenez la darija marocaine etape par etape. Decouvrez des mots utiles, des expressions quotidiennes, des conversations et la prononciation."
+ );
+ document.getElementById("startButton").textContent = t("Start learning","Commencer");
+ document.getElementById("levelsHeading").textContent = t("Your learning path","Votre parcours");
+ document.getElementById("statLessons").textContent = t("Lessons","Lecons");
+ document.getElementById("statLevels").textContent = t("Learning levels","Niveaux");
+ document.getElementById("statCompleted").textContent = t("Completed lessons","Lecons terminees");
+ document.getElementById("searchInput").placeholder = t("Search words or lessons...","Rechercher des mots ou des lecons...");
+}
+
+document.getElementById("lessonCount").textContent = lessons.length;
+renderLessonList();
+openLesson(1);
 </script>
-
 </body>
-
 </html>
