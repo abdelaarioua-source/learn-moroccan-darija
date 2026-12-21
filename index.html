@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learn Moroccan Darija</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf2;color:#29251f}
+
+header{background:#087b52;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+.logo{font-size:23px;font-weight:bold}
+
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
+
+.lang{background:white;color:#087b52}
+
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#087b52,#12a36e);color:white}
+
+.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 15px}
+
+.hero p{font-size:18px;line-height:1.6}
+
+.hero button{background:#f4c542;color:#29251f;margin-top:15px}
+
+section{max-width:1000px;margin:45px auto;padding:0 20px}
+
+h2{text-align:center;color:#087b52;font-size:29px}
+
+.intro{text-align:center;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
+
+.card{background:white;border:1px solid #eee1d0;border-radius:15px;padding:22px;box-shadow:0 4px 14px #00000008}
+
+.card h3{color:#087b52;margin-top:0}
+
+.darija{font-size:25px;font-weight:bold;color:#bd3030}
+
+.translation{color:#665f56;line-height:1.5}
+
+.quiz{background:#f0f7f1;border-radius:15px;padding:25px;text-align:center}
+
+.quiz button{background:#087b52;color:white;margin:7px}
+
+#result{font-weight:bold;margin-top:15px}
+
+footer{text-align:center;background:#29251f;color:white;padding:25px;margin-top:50px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">🇲🇦 Learn Moroccan Darija</div>
+
+  <button class="lang" onclick="changeLanguage()" id="languageButton">Français</button>
+
+</header>
+
+<div class="hero">
+
+  <h1 id="heroTitle">Discover Moroccan Darija!</h1>
+
+  <p id="heroText">Learn the Moroccan language with easy lessons, useful phrases and fun quizzes.</p>
+
+  <button onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})" id="startButton">Start learning</button>
+
+</div>
+
+<section>
+
+  <h2 id="aboutTitle">Welcome!</h2>
+
+  <p class="intro" id="aboutText">Welcome to your first step into Moroccan culture. Learn everyday words and expressions at your own pace.</p>
+
+</section>
+
+<section id="lessons">
+
+  <h2 id="lessonTitle">First lesson: Basic words</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3 id="word1">Hello</h3>
+
+      <p class="darija">سلام</p>
+
+      <p class="translation">Salam</p>
+
+      <p class="translation" id="meaning1">Hello</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3 id="word2">Thank you</h3>
+
+      <p class="darija">شكراً</p>
+
+      <p class="translation">Shukran</p>
+
+      <p class="translation" id="meaning2">Thank you</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3 id="word3">How are you?</h3>
+
+      <p class="darija">لاباس؟</p>
+
+      <p class="translation">Labas?</p>
+
+      <p class="translation" id="meaning3">How are you?</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3 id="word4">Good</h3>
+
+      <p class="darija">بخير</p>
+
+      <p class="translation">Bikhir</p>
+
+      <p class="translation" id="meaning4">I am fine</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3 id="word5">Yes</h3>
+
+      <p class="darija">نعم</p>
+
+      <p class="translation">Iyyeh</p>
+
+      <p class="translation" id="meaning5">Yes</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3 id="word6">No</h3>
+
+      <p class="darija">لا</p>
+
+      <p class="translation">La</p>
+
+      <p class="translation" id="meaning6">No</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 id="quizTitle">Test your knowledge!</h2>
+
+  <div class="quiz">
+
+    <h3 id="question">What does "Shukran" mean?</h3>
+
+    <button onclick="answer(false)" id="option1">Hello</button>
+
+    <button onclick="answer(true)" id="option2">Thank you</button>
+
+    <button onclick="answer(false)" id="option3">Goodbye</button>
+
+    <p id="result"></p>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <p>🇲🇦 Learn Moroccan Darija</p>
+
+  <p id="footerText">Learn a language. Discover a culture.</p>
+
+  <p>© 2026 Learn Moroccan Darija</p>
+
+</footer>
+
+<script>
+
+let french = false;
+
+function changeLanguage(){
+
+  french = !french;
+
+  const t = french ? {
+
+    button:"English",
+
+    hero:"Découvrez la darija marocaine !",
+
+    heroText:"Apprenez la langue marocaine avec des leçons faciles et des expressions utiles.",
+
+    start:"Commencer",
+
+    about:"Bienvenue !",
+
+    aboutText:"Découvrez la culture marocaine et apprenez les expressions du quotidien à votre rythme.",
+
+    lesson:"Première leçon : Les mots de base",
+
+    words:["Bonjour","Merci","Comment allez-vous ?","Je vais bien","Oui","Non"],
+
+    meanings:["Bonjour","Merci","Comment allez-vous ?","Je vais bien","Oui","Non"],
+
+    quiz:"Testez vos connaissances !",
+
+    question:'Que signifie « Shukran » ?',
+
+    options:["Bonjour","Merci","Au revoir"],
+
+    footer:"Apprenez une langue. Découvrez une culture."
+
+  } : {
+
+    button:"Français",
+
+    hero:"Discover Moroccan Darija!",
+
+    heroText:"Learn the Moroccan language with easy lessons, useful phrases and fun quizzes.",
+
+    start:"Start learning",
+
+    about:"Welcome!",
+
+    aboutText:"Welcome to your first step into Moroccan culture. Learn everyday words and expressions at your own pace.",
+
+    lesson:"First lesson: Basic words",
+
+    words:["Hello","Thank you","How are you?","Good","Yes","No"],
+
+    meanings:["Hello","Thank you","How are you?","I am fine","Yes","No"],
+
+    quiz:"Test your knowledge!",
+
+    question:'What does "Shukran" mean?',
+
+    options:["Hello","Thank you","Goodbye"],
+
+    footer:"Learn a language. Discover a culture."
+
+  };
+
+  document.getElementById("languageButton").textContent=t.button;
+
+  document.getElementById("heroTitle").textContent=t.hero;
+
+  document.getElementById("heroText").textContent=t.heroText;
+
+  document.getElementById("startButton").textContent=t.start;
+
+  document.getElementById("aboutTitle").textContent=t.about;
+
+  document.getElementById("aboutText").textContent=t.aboutText;
+
+  document.getElementById("lessonTitle").textContent=t.lesson;
+
+  document.getElementById("quizTitle").textContent=t.quiz;
+
+  document.getElementById("question").textContent=t.question;
+
+  document.getElementById("footerText").textContent=t.footer;
+
+  for(let i=1;i<=6;i++){
+
+    document.getElementById("word"+i).textContent=t.words[i-1];
+
+    document.getElementById("meaning"+i).textContent=t.meanings[i-1];
+
+  }
+
+  for(let i=1;i<=3;i++){
+
+    document.getElementById("option"+i).textContent=t.options[i-1];
+
+  }
+
+  document.getElementById("result").textContent="";
+
+}
+
+function answer(correct){
+
+  const messages = french
+
+    ? ["Bravo ! Bonne réponse 🎉","Pas tout à fait. Réessayez !"]
+
+    : ["Correct! Well done 🎉","Not quite. Try again!"];
+
+  document.getElementById("result").textContent =
+
+    correct ? messages[0] : messages[1];
+
+}
+
+</script>
+
+</body>
+
+</html>
